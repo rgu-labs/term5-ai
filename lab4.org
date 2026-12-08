@@ -12,6 +12,9 @@ python3 -m venv .venv
 .venv/bin/python -c "import matplotlib, numpy; print('deps ok')"
 #+end_src
 
+#+RESULTS:
+: deps ok
+
 * Решение
 
 #+begin_src python :results output
@@ -75,3 +78,7 @@ plot(axes[1], w2, b2, 'Sigmoid')
 plt.tight_layout()
 plt.show()
 #+end_src
+
+#+RESULTS:
+: Perceptron: [0.90555573 0.92218377] -0.1
+: Sigmoid: [8.34526129 8.19955968] -0.45236659729347667
