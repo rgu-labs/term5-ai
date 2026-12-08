@@ -1,0 +1,77 @@
+
+#+title: Lab2
+#+author: koftamainee
+
+* Задание
+пу-пу-пу
+
+* Окружение
+#+begin_src bash :results output
+python3 -m venv .venv
+.venv/bin/pip install --quiet matplotlib numpy
+.venv/bin/python -c "import matplotlib, numpy; print('deps ok')"
+#+end_src
+
+* Решение
+
+#+begin_src python :results output
+import numpy as np
+import matplotlib
+matplotlib.use('TkAgg')
+import matplotlib.pyplot as plt
+
+n = 50
+lr = 0.1
+epochs = 1000
+
+x = np.random.uniform(-10, 10, (n, 2))
+y = (x[:, 0] + x[:, 1] > 0).astype(int)
+
+def perceptron(z):
+    return int(z >= 0)
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+def train(activation):
+    w = np.zeros(2)
+    b = 0.0
+
+    for _ in range(epochs):
+        for xi, yi in zip(x, y):
+            pred = activation(np.dot(w, xi) + b)
+            error = yi - pred
+
+            w += lr * error * xi
+            b += lr * error
+
+    return w, b
+
+def plot(ax, w, b, title):
+    ax.scatter(*x[y == 0].T, label='class 0')
+    ax.scatter(*x[y == 1].T, label='class 1')
+
+    xs = np.linspace(-10, 10, 100)
+    ys = -(w[0] * xs + b) / w[1]
+
+    ax.plot(xs, ys, color='black')
+    ax.set_xlim(-10, 10)
+    ax.set_ylim(-10, 10)
+    ax.set_title(title)
+    ax.legend()
+    ax.grid(alpha=0.3)
+
+w1, b1 = train(perceptron)
+w2, b2 = train(sigmoid)
+
+print('Perceptron:', w1, b1)
+print('Sigmoid:', w2, b2)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 5))
+
+plot(axes[0], w1, b1, 'Perceptron')
+plot(axes[1], w2, b2, 'Sigmoid')
+
+plt.tight_layout()
+plt.show()
+#+end_src
